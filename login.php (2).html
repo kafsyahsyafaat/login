@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WanderNusa — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand:   #f5efe6;
+      --cream:  #fdf8f2;
+      --warm:   #c8956c;
+      --copper: #b5703a;
+      --ocean:  #1a6b8a;
+      --deep:   #0d3d52;
+      --text:   #1c1510;
+      --muted:  #8a7560;
+      --white:  #ffffff;
+      --error:  #c0392b;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--deep);
+      display: flex;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .left-panel {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 48px;
+      overflow: hidden;
+    }
+
+    .sky {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg,
+        #0f2a45 0%, #1e5276 25%,
+        #e8955a 60%, #f4c46a 78%, #e07a3a 100%
+      );
+    }
+
+    .sun {
+      position: absolute;
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffde7 0%, #ffd54f 40%, #ff8f00 100%);
+      top: 27%; left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 60px 30px rgba(255,200,60,0.25), 0 0 130px 70px rgba(255,140,0,0.12);
+      animation: sunRise 1.6s ease-out both;
+    }
+    @keyframes sunRise {
+      from { transform: translateX(-50%) translateY(50px); opacity: 0; }
+      to   { transform: translateX(-50%) translateY(0);    opacity: 1; }
+    }
+
+    .ocean-base {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 36%;
+      background: linear-gradient(180deg, #1a6b8a 0%, #0c4260 55%, #071e2e 100%);
+      clip-path: ellipse(115% 55% at 50% 100%);
+    }
+
+    .wave {
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 5%, rgba(255,255,255,0.18) 35%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0.18) 65%, transparent 95%);
+      border-radius: 50%;
+      animation: waveDrift 3.5s ease-in-out infinite alternate;
+    }
+    .wave:nth-child(1){ bottom: 26%; }
+    .wave:nth-child(2){ bottom: 22%; animation-delay:.6s; width:80%; left:10%; opacity:.65; }
+    .wave:nth-child(3){ bottom: 18%; animation-delay:1.2s; opacity:.4; }
+    @keyframes waveDrift {
+      from { transform: scaleX(.94) translateX(-8px); }
+      to   { transform: scaleX(1.06) translateX(8px); }
+    }
+
+    .island-l {
+      position: absolute; bottom: 29%; left: -30px;
+      width: 280px; height: 110px;
+      background: linear-gradient(to top, #163222, #2a5438);
+      border-radius: 60% 90% 0 0 / 100% 140% 0 0;
+    }
+    .island-r {
+      position: absolute; bottom: 29%; right: -40px;
+      width: 220px; height: 85px;
+      background: linear-gradient(to top, #112718, #224032);
+      border-radius: 90% 60% 0 0 / 140% 100% 0 0;
+    }
+
+    .palm {
+      position: absolute;
+      bottom: calc(29% + 82px); left: 58px;
+      transform-origin: bottom center;
+      animation: sway 5s ease-in-out infinite alternate;
+    }
+    @keyframes sway { from{ rotate:-4deg; } to{ rotate:4deg; } }
+    .trunk {
+      width: 11px; height: 76px;
+      background: linear-gradient(to right, #5c3a1a, #8b5e28);
+      border-radius: 6px 6px 3px 3px;
+      margin: 0 auto; transform: rotate(-4deg);
+    }
+    .leaves { position: absolute; top: -8px; left: -28px; }
+    .leaf {
+      position: absolute;
+      width: 58px; height: 13px;
+      background: linear-gradient(90deg, #1a4726, #2e7c3c);
+      border-radius: 0 50% 50% 0;
+      transform-origin: left center;
+    }
+    .leaf:nth-child(1){ rotate: -65deg; top:-4px; }
+    .leaf:nth-child(2){ rotate: -35deg; top:-14px; left:-8px; }
+    .leaf:nth-child(3){ rotate:   0deg; top:-20px; left:-4px; }
+    .leaf:nth-child(4){ rotate:  35deg; top:-14px; left:-8px; }
+    .leaf:nth-child(5){ rotate:  65deg; top:-4px; }
+
+    .sun-glare {
+      position: absolute; left:50%; bottom:21%;
+      transform: translateX(-50%);
+      width: 55px; height: 85px;
+      background: linear-gradient(180deg, rgba(255,215,60,.55) 0%, transparent 100%);
+      border-radius: 0 0 50px 50px;
+      filter: blur(5px);
+      animation: glare 3s ease-in-out infinite alternate;
+    }
+    @keyframes glare { from{opacity:.35;} to{opacity:.7;} }
+
+    .star { position:absolute; background:white; border-radius:50%; animation:twinkle 2.5s ease-in-out infinite alternate; }
+    @keyframes twinkle { from{opacity:.25;} to{opacity:.9;} }
+
+    .left-text {
+      position: relative; z-index: 2;
+      animation: fadeUp .8s .4s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px; font-weight: 900; color: white;
+      line-height: 1.15;
+      text-shadow: 0 2px 24px rgba(0,0,0,.4);
+      margin-bottom: 14px;
+    }
+    .tagline em { font-style: italic; color: #ffd54f; }
+    .tagline-sub {
+      font-size: 15px; color: rgba(255,255,255,.75);
+      max-width: 340px; line-height: 1.75; margin-bottom: 22px;
+    }
+
+    .pills { display:flex; gap:8px; flex-wrap:wrap; }
+    .pill {
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 20px; padding: 6px 14px;
+      font-size: 12px; color: rgba(255,255,255,.88);
+      display: flex; align-items: center; gap: 5px;
+      transition: background .2s;
+    }
+    .pill:hover { background: rgba(255,255,255,.2); }
+
+    .rating-row {
+      display: flex; align-items: center; gap: 16px; margin-top: 22px;
+    }
+    .rating-item { text-align:center; }
+    .rating-num { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:white; }
+    .rating-lbl { font-size:11px; color:rgba(255,255,255,.6); }
+    .rating-div { width:1px; height:36px; background:rgba(255,255,255,.2); }
+
+    /* RIGHT PANEL */
+    .right-panel {
+      width: 460px; flex-shrink: 0;
+      background: var(--cream);
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 52px 48px;
+      position: relative; overflow: hidden;
+    }
+    .right-panel::before {
+      content:''; position:absolute; top:-70px; right:-70px;
+      width:220px; height:220px; border-radius:50%;
+      background: radial-gradient(circle, rgba(200,149,108,.14), transparent 70%);
+    }
+    .right-panel::after {
+      content:''; position:absolute; bottom:-50px; left:-50px;
+      width:180px; height:180px; border-radius:50%;
+      background: radial-gradient(circle, rgba(26,107,138,.08), transparent 70%);
+    }
+
+    .brand { margin-bottom:38px; animation: fadeUp .5s ease both; }
+    .brand-row { display:flex; align-items:center; gap:11px; margin-bottom:5px; }
+    .brand-ico {
+      width:42px; height:42px;
+      background: linear-gradient(135deg, var(--warm), var(--copper));
+      border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:22px;
+      box-shadow: 0 4px 14px rgba(200,149,108,.4);
+    }
+    .brand-name { font-family:'Playfair Display',serif; font-weight:700; font-size:25px; color:var(--text); }
+    .brand-name span { color:var(--warm); }
+    .brand-sub { font-size:11px; color:var(--muted); letter-spacing:.09em; text-transform:uppercase; }
+
+    .form-h { font-family:'Playfair Display',serif; font-size:30px; font-weight:700; color:var(--text); margin-bottom:5px; animation:fadeUp .5s .04s ease both; }
+    .form-p { font-size:14px; color:var(--muted); margin-bottom:30px; animation:fadeUp .5s .08s ease both; }
+
+    .field { margin-bottom:18px; animation:fadeUp .5s ease both; }
+    .field:nth-child(1){ animation-delay:.12s; }
+    .field:nth-child(2){ animation-delay:.17s; }
+    label { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:7px; }
+
+    .inp-wrap { position:relative; }
+    .inp-ico { position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:16px; pointer-events:none; }
+    input[type=text], input[type=password] {
+      width:100%; background:var(--white);
+      border:1.5px solid #e2d8cc; border-radius:12px;
+      padding:13px 14px 13px 42px;
+      font-family:'Outfit',sans-serif; font-size:15px; color:var(--text);
+      outline:none; transition:border-color .2s, box-shadow .2s;
+    }
+    input:focus { border-color:var(--warm); box-shadow:0 0 0 3px rgba(200,149,108,.15); }
+    input::placeholder { color:#c4b9ac; }
+    .pw-eye { position:absolute; right:14px; top:50%; transform:translateY(-50%); cursor:pointer; font-size:16px; color:var(--muted); user-select:none; }
+
+    .opt-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; animation:fadeUp .5s .22s ease both; }
+    .chk-lbl { display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; color:var(--muted); }
+    input[type=checkbox] {
+      appearance:none; width:17px; height:17px;
+      border:1.5px solid #d4c8ba; border-radius:5px; cursor:pointer;
+      position:relative; transition:background .2s,border-color .2s; flex-shrink:0;
+    }
+    input[type=checkbox]:checked { background:var(--warm); border-color:var(--warm); }
+    input[type=checkbox]:checked::after {
+      content:''; position:absolute; top:2px; left:5px;
+      width:5px; height:9px;
+      border:2px solid white; border-top:none; border-left:none;
+      transform:rotate(45deg);
+    }
+    .forgot { font-size:13px; color:var(--warm); font-weight:500; cursor:pointer; }
+    .forgot:hover { text-decoration:underline; }
+
+    .err-box {
+      background:#fff0f0; border:1px solid #f5c6c6;
+      border-radius:10px; padding:10px 14px;
+      font-size:13px; color:var(--error);
+      margin-bottom:16px; display:none;
+      align-items:center; gap:8px;
+    }
+    .err-box.show { display:flex; }
+
+    .btn-go {
+      width:100%; padding:15px;
+      background:linear-gradient(135deg, var(--warm) 0%, var(--copper) 100%);
+      color:white; font-family:'Outfit',sans-serif; font-weight:600; font-size:15px;
+      border:none; border-radius:12px; cursor:pointer;
+      box-shadow:0 6px 20px rgba(181,112,58,.4);
+      transition:transform .15s, box-shadow .15s;
+      position:relative; overflow:hidden;
+      animation:fadeUp .5s .28s ease both;
+    }
+    .btn-go::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,.15),transparent); }
+    .btn-go:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(181,112,58,.52); }
+    .btn-go:active { transform:translateY(0); }
+    .btn-go:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+
+    .spinner { display:none; width:18px; height:18px; border:2px solid rgba(255,255,255,.35); border-top-color:white; border-radius:50%; animation:spin .7s linear infinite; margin:0 auto; }
+    @keyframes spin { to{ rotate:360deg; } }
+
+    .div-row { display:flex; align-items:center; gap:12px; margin:20px 0; animation:fadeUp .5s .33s ease both; }
+    .div-line { flex:1; height:1px; background:#e5dcd2; }
+    .div-txt { font-size:12px; color:var(--muted); }
+
+    .demo {
+      background:linear-gradient(135deg,rgba(26,107,138,.06),rgba(200,149,108,.06));
+      border:1px solid rgba(200,149,108,.22);
+      border-radius:12px; padding:13px 16px;
+      font-size:13px; color:var(--muted); text-align:center;
+      animation:fadeUp .5s .38s ease both; line-height:1.8;
+    }
+    .demo strong { color:var(--copper); }
+
+    @media(max-width:800px){
+      .left-panel { display:none; }
+      .right-panel { width:100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="left-panel">
+  <div class="sky"></div>
+  <div class="star" style="width:3px;height:3px;top:7%;left:14%;animation-delay:.3s"></div>
+  <div class="star" style="width:2px;height:2px;top:11%;left:29%;animation-delay:.8s"></div>
+  <div class="star" style="width:3px;height:3px;top:5%;left:54%;animation-delay:1.2s"></div>
+  <div class="star" style="width:2px;height:2px;top:13%;left:71%;animation-delay:.5s"></div>
+  <div class="star" style="width:2px;height:2px;top:8%;left:84%;animation-delay:1s"></div>
+  <div class="star" style="width:2px;height:2px;top:16%;left:42%;animation-delay:1.6s"></div>
+  <div class="sun"></div>
+  <div class="sun-glare"></div>
+  <div class="island-l"></div>
+  <div class="island-r"></div>
+  <div class="ocean-base"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="palm">
+    <div class="leaves">
+      <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+      <div class="leaf"></div><div class="leaf"></div>
+    </div>
+    <div class="trunk"></div>
+  </div>
+  <div class="left-text">
+    <div class="tagline">Jelajahi<br/><em>Keindahan</em><br/>Nusantara</div>
+    <p class="tagline-sub">Ribuan destinasi menakjubkan menanti Anda. Dari Sabang hingga Merauke, temukan petualangan yang tak terlupakan.</p>
+    <div class="pills">
+      <div class="pill">🏝️ Bali</div>
+      <div class="pill">🌋 Lombok</div>
+      <div class="pill">🤿 Raja Ampat</div>
+      <div class="pill">🏔️ Bromo</div>
+      <div class="pill">🌿 Labuan Bajo</div>
+    </div>
+    <div class="rating-row">
+      <div class="rating-item"><div class="rating-num">500+</div><div class="rating-lbl">Destinasi</div></div>
+      <div class="rating-div"></div>
+      <div class="rating-item"><div class="rating-num">98K+</div><div class="rating-lbl">Pelancong</div></div>
+      <div class="rating-div"></div>
+      <div class="rating-item"><div class="rating-num">4.9★</div><div class="rating-lbl">Rating</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="right-panel">
+  <div class="brand">
+    <div class="brand-row">
+      <div class="brand-ico">✈️</div>
+      <div class="brand-name">Wander<span>Nusa</span></div>
+    </div>
+    <div class="brand-sub">Your Gateway to Indonesian Paradise</div>
+  </div>
+
+  <div class="form-h">Selamat Datang</div>
+  <p class="form-p">Masuk untuk merencanakan perjalanan impian Anda</p>
+
+  <div class="err-box" id="errBox">⚠️ <span id="errTxt">Username atau password salah.</span></div>
+
+  <div class="field">
+    <label>Username / Email</label>
+    <div class="inp-wrap">
+      <span class="inp-ico">📧</span>
+      <input type="text" id="username" placeholder="Masukkan username" autocomplete="username"/>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Password</label>
+    <div class="inp-wrap">
+      <span class="inp-ico">🔒</span>
+      <input type="password" id="password" placeholder="Masukkan password" autocomplete="current-password"/>
+      <span class="pw-eye" onclick="togglePw()">👁️</span>
+    </div>
+  </div>
+
+  <div class="opt-row">
+    <label class="chk-lbl">
+      <input type="checkbox" id="remember"/>
+      <span>Ingat saya</span>
+    </label>
+    <span class="forgot">Lupa password?</span>
+  </div>
+
+  <button class="btn-go" id="loginBtn" onclick="handleLogin()">
+    <span id="btnTxt">Masuk &amp; Jelajahi →</span>
+    <div class="spinner" id="spinner"></div>
+  </button>
+
+  <div class="div-row">
+    <div class="div-line"></div>
+    <div class="div-txt">Akun Demo</div>
+    <div class="div-line"></div>
+  </div>
+
+  <div class="demo">
+    🧳 Username: <strong>traveler</strong> · Password: <strong>bali2024</strong><br/>
+    👑 Username: <strong>admin</strong> · Password: <strong>wandernusa</strong>
+  </div>
+</div>
+
+<script>
+  const USERS = [
+    { username:'traveler', password:'bali2024',   name:'Sari Dewi',    role:'Traveler', avatar:'SD', trips:12, points:4250,  badge:'🌟 Explorer' },
+    { username:'admin',    password:'wandernusa', name:'Administrator',role:'Admin',    avatar:'AD', trips:87, points:18900, badge:'👑 Admin'    },
+    { username:'budi',     password:'budi123',    name:'Budi Santoso', role:'Premium',  avatar:'BS', trips:31, points:9600,  badge:'💎 Premium'  },
+  ];
+
+  if (sessionStorage.getItem('wn_sess') || localStorage.getItem('wn_sess')) {
+    window.location.href = 'travel-dashboard.html';
+  }
+
+  function togglePw() {
+    const i = document.getElementById('password');
+    i.type = i.type === 'password' ? 'text' : 'password';
+    document.querySelector('.pw-eye').textContent = i.type === 'password' ? '👁️' : '🙈';
+  }
+
+  function handleLogin() {
+    const u   = document.getElementById('username').value.trim();
+    const p   = document.getElementById('password').value;
+    const rem = document.getElementById('remember').checked;
+    const box = document.getElementById('errBox');
+    const btn = document.getElementById('loginBtn');
+    const txt = document.getElementById('btnTxt');
+    const sp  = document.getElementById('spinner');
+
+    box.classList.remove('show');
+    if (!u || !p) {
+      document.getElementById('errTxt').textContent = 'Harap isi username dan password.';
+      box.classList.add('show'); return;
+    }
+
+    btn.disabled=true; txt.style.display='none'; sp.style.display='block';
+
+    setTimeout(() => {
+      const user = USERS.find(x => x.username===u && x.password===p);
+      if (user) {
+        const d = JSON.stringify({
+          username:user.username, name:user.name, role:user.role,
+          avatar:user.avatar, trips:user.trips, points:user.points, badge:user.badge,
+          loginTime: new Date().toISOString(),
+        });
+        rem ? localStorage.setItem('wn_sess', d) : sessionStorage.setItem('wn_sess', d);
+        window.location.href = 'travel-dashboard.html';
+      } else {
+        btn.disabled=false; txt.style.display=''; sp.style.display='none';
+        document.getElementById('errTxt').textContent = 'Username atau password tidak valid.';
+        box.classList.add('show');
+      }
+    }, 1300);
+  }
+
+  document.addEventListener('keydown', e => { if(e.key==='Enter') handleLogin(); });
+</script>
+</body>
+</html>
